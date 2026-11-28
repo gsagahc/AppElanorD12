@@ -843,7 +843,6 @@ object FrmPrincipal: TFrmPrincipal
   end
   object HTTPRIO1: THTTPRIO
     HTTPWebNode.Agent = 'Borland SOAP 1.2'
-    Converter.Options = [soSendMultiRefObj, soTryAllSchema, soRootRefNodesToBody, soCacheMimeResponse, soUTF8EncodeXML]
     Left = 480
     Top = 152
   end
@@ -1016,36 +1015,43 @@ object FrmPrincipal: TFrmPrincipal
         DataType = ftInteger
         Name = 'IPRODUTO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftInteger
         Name = 'IUSUARIO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftString
         Name = 'ITIPO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftString
         Name = 'IFORMATO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftInteger
         Name = 'IPEDIDO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftFloat
         Name = 'ITAMANHO'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end
       item
         DataType = ftFloat
         Name = 'IQUANT'
         ParamType = ptInput
+        IncludeMilliseconds = False
       end>
   end
   object PngImageListBotoes: TPngImageList
@@ -1714,6 +1720,7 @@ object FrmPrincipal: TFrmPrincipal
       end>
     Left = 352
     Top = 112
+    Bitmap = {}
   end
   object PngImageCollection1: TPngImageCollection
     Items = <

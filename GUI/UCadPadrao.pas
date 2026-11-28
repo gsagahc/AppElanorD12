@@ -302,7 +302,8 @@ begin
 
     end;
   end;
-  Result:='UPDATE '+Id.Table +' SET '+slFields.DelimitedText+' WHERE '+StrId;
+  strSql:='UPDATE '+Id.Table +' SET '+slFields.DelimitedText+' WHERE '+StrId;
+  Result:= StrSql;
 end;
 
 procedure TFrmCadPadrao.getFieldData(DataSet:TDataSet);

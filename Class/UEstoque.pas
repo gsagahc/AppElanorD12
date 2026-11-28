@@ -10,7 +10,9 @@ Type TEstoque = Class
      Tamanho:string;
      Formato:String;
      Unidade:String;
-     constructor Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque:integer);
+     constructor Create();overload;
+     constructor Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque:integer);overload;
+
 End;
 
 implementation
@@ -25,6 +27,10 @@ begin
   Self.Unidade:=Unidade;
   Self.Id_produto:=Id_produto;
   Self.Id_estoque:=Id_estoque;
+end;
+constructor TEstoque.Create( );
+begin
+
 end;
 
 end.

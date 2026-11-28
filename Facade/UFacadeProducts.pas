@@ -15,6 +15,7 @@ type
    function checkProductSameName(sName:String):Boolean;
    function checkIfProductHasBeenUsed(Id:String):Boolean;
    procedure updateProductByID(StrUpdate:String);
+   function verificarPrecoEspecialCliente(idCliente, IdProduto: Integer): Real;
  end;
 implementation
   { TFacadeProducts }
@@ -86,6 +87,16 @@ var Controller:TControllerProducts;
 begin
   Controller:=TControllerProducts.Create;
   Controller.updateProductByID(StrUpdate);
+  Controller.Destroy;
+
+end;
+
+function TFacadeProducts.verificarPrecoEspecialCliente(idCliente,
+  IdProduto: Integer): Real;
+var Controller:TControllerProducts;
+begin
+  Controller:=TControllerProducts.Create;
+  Result:=Controller.verificarPrecoEspecialCliente(idCliente, IdProduto);
   Controller.Destroy;
 
 end;

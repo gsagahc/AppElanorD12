@@ -1,7 +1,7 @@
 ﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{0946680C-F0CD-41DD-ADA3-0DA94453A6D9}</ProjectGuid>
-        <ProjectVersion>20.1</ProjectVersion>
+        <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <Base>True</Base>
         <Config Condition="'$(Config)'==''">Debug</Config>
@@ -106,7 +106,7 @@
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <DCC_UnitSearchPath>C:\Components\Elanor;C:\Projects\AppElanorD12\Controller;C:\Projects\AppElanorD12\DBConnect;C:\Projects\AppElanorD12\Facade;C:\Projects\AppElanorD12\Parametros;C:\Projects\AppElanorD12\Repository;C:\Projects\AppElanorD12\Utils;C:\git_repository\AppElanorD12\Class;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>C:\Components\Elanor;C:\Projects\AppElanorD12\Controller;C:\Projects\AppElanorD12\DBConnect;C:\Projects\AppElanorD12\Facade;C:\Projects\AppElanorD12\Parametros;C:\Projects\AppElanorD12\Repository;C:\Projects\AppElanorD12\Utils;C:\git_repository\AppElanorD12\Class;C:\Components\pngdelphi\Source;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
@@ -149,9 +149,6 @@
             <Form>FrmBuscarCli</Form>
         </DCCReference>
         <DCCReference Include="Repository\URepositoryClientes.pas"/>
-        <DCCReference Include="GUI\UBuscarPadrao.pas">
-            <Form>FrmBuscarPrd</Form>
-        </DCCReference>
         <DCCReference Include="GUI\UBuscarProdutos.pas">
             <Form>FrmBuscarProdutos</Form>
         </DCCReference>
@@ -183,6 +180,22 @@
         <DCCReference Include="Class\UEndereco.pas"/>
         <DCCReference Include="Facade\UFacadeClientes.pas"/>
         <DCCReference Include="Controller\UControllerClientes.pas"/>
+        <DCCReference Include="Repository\URepositoryEstoque.pas"/>
+        <DCCReference Include="Controller\UControllerEstoque.pas"/>
+        <DCCReference Include="Facade\UFacadeEstoque.pas"/>
+        <DCCReference Include="GUI\UBuscarPadrao.pas">
+            <Form>FrmBuscarPrd</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="GUI\UBuscarItensVenda.pas">
+            <Form>FrmBuscarItensVenda</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Class\UItenVenda.pas"/>
+        <DCCReference Include="GUI\UQuantidade.pas">
+            <Form>FrmQuantidade</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -201,14 +214,15 @@
         <BorlandProject>
             <Delphi.Personality>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k290.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp290.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
                 <Source>
                     <Source Name="MainSource">Elanor.dpr</Source>
                 </Source>
             </Delphi.Personality>
-            <Deployment Version="4">
+            <Deployment Version="5">
+                <DeployFile LocalName="Win32\Debug\Elanor.exe" Configuration="Debug" Class="ProjectOutput"/>
                 <DeployFile LocalName="Win32\Debug\Elanor.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>Elanor.exe</RemoteName>
@@ -225,16 +239,6 @@
                     </Platform>
                     <Platform Name="Win32">
                         <Operation>0</Operation>
-                    </Platform>
-                </DeployClass>
-                <DeployClass Name="AndroidClasses">
-                    <Platform Name="Android">
-                        <RemoteDir>classes</RemoteDir>
-                        <Operation>64</Operation>
-                    </Platform>
-                    <Platform Name="Android64">
-                        <RemoteDir>classes</RemoteDir>
-                        <Operation>64</Operation>
                     </Platform>
                 </DeployClass>
                 <DeployClass Name="AndroidFileProvider">
@@ -336,6 +340,16 @@
                     </Platform>
                     <Platform Name="Android64">
                         <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV35">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v35</RemoteDir>
                         <Operation>1</Operation>
                     </Platform>
                 </DeployClass>

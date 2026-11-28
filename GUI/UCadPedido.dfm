@@ -163,6 +163,7 @@ object FrmNPedido: TFrmNPedido
       Images = FrmPrincipal.PngImageListBotoes
       Enabled = False
       StyleName = 'Windows'
+      OnClick = PngSdBSalvarClick
     end
     object RadioGroupBoleto: TRadioGroup
       Left = 576
@@ -290,17 +291,37 @@ object FrmNPedido: TFrmNPedido
     Align = alClient
     TabOrder = 1
     object PanelBotoesProd: TPanel
-      Left = 787
+      Left = 793
       Top = 1
-      Width = 55
+      Width = 49
       Height = 203
       Align = alRight
       TabOrder = 0
+      object Button1: TButton
+        Left = 5
+        Top = 5
+        Width = 38
+        Height = 44
+        ImageIndex = 0
+        Images = FrmPrincipal.PngImageListBotoes
+        TabOrder = 0
+        OnClick = Button1Click
+      end
+      object Button2: TButton
+        Left = 5
+        Top = 53
+        Width = 38
+        Height = 44
+        ImageIndex = 2
+        Images = FrmPrincipal.PngImageListBotoes
+        TabOrder = 1
+        OnClick = Button2Click
+      end
     end
     object DBGrid1: TDBGrid
       Left = 1
       Top = 1
-      Width = 786
+      Width = 792
       Height = 203
       Align = alClient
       Ctl3D = False
@@ -325,13 +346,6 @@ object FrmNPedido: TFrmNPedido
           FieldName = 'TBITPED_UNIDADE'
           Title.Caption = 'Unidade'
           Width = 69
-          Visible = True
-        end
-        item
-          Expanded = False
-          FieldName = 'TAMANHO'
-          Title.Caption = 'Tamanho'
-          Width = 66
           Visible = True
         end
         item
@@ -450,10 +464,6 @@ object FrmNPedido: TFrmNPedido
       FieldName = 'NOME_PRODUTO'
       Size = 60
     end
-    object CDSItensPedidoFORMATO: TStringField
-      FieldName = 'FORMATO'
-      Size = 16
-    end
     object CDSItensPedidoTAMANHO: TStringField
       FieldName = 'TAMANHO'
       Size = 5
@@ -464,20 +474,17 @@ object FrmNPedido: TFrmNPedido
       DisplayFormat = '###,###,##0.000'
       Size = 19
     end
-    object CDSItensPedidoID_ESTOQUE: TIntegerField
-      FieldName = 'ID_ESTOQUE'
-    end
   end
   object DsItensPedido: TDataSource
     DataSet = CDSItensPedido
     Left = 176
     Top = 350
   end
-  object dsCDSPedido: TClientDataSet
+  object CDSPedido: TClientDataSet
     Aggregates = <>
     Params = <>
-    Left = 272
-    Top = 289
+    Left = 304
+    Top = 281
   end
   object dsCDSCliente: TClientDataSet
     Aggregates = <>

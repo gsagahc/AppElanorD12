@@ -12,7 +12,6 @@ uses
   UCadClientes in 'GUI\UCadClientes.pas' {FrmCadClientes},
   UBuscarClientes in 'GUI\UBuscarClientes.pas' {FrmBuscarCli},
   URepositoryClientes in 'Repository\URepositoryClientes.pas',
-  UBuscarPadrao in 'GUI\UBuscarPadrao.pas' {FrmBuscarPrd},
   UBuscarProdutos in 'GUI\UBuscarProdutos.pas' {FrmBuscarProdutos},
   uRepositoryPrazos in 'Repository\uRepositoryPrazos.pas',
   UControllerPrazos in 'Controller\UControllerPrazos.pas',
@@ -31,7 +30,14 @@ uses
   UEstoque in 'Class\UEstoque.pas',
   UEndereco in 'Class\UEndereco.pas',
   UFacadeClientes in 'Facade\UFacadeClientes.pas',
-  UControllerClientes in 'Controller\UControllerClientes.pas';
+  UControllerClientes in 'Controller\UControllerClientes.pas',
+  URepositoryEstoque in 'Repository\URepositoryEstoque.pas',
+  UControllerEstoque in 'Controller\UControllerEstoque.pas',
+  UFacadeEstoque in 'Facade\UFacadeEstoque.pas',
+  UBuscarPadrao in 'GUI\UBuscarPadrao.pas' {FrmBuscarPrd},
+  UBuscarItensVenda in 'GUI\UBuscarItensVenda.pas' {FrmBuscarItensVenda},
+  UItenVenda in 'Class\UItenVenda.pas',
+  UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade};
 
 {$R *.res}
 

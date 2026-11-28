@@ -16,6 +16,7 @@ Type
    function checkProductSameName(sName:String):Boolean;
    function checkIfProductHasBeenUsed(Id:String):Boolean;
    procedure updateProductByID(StrUpdate:String);
+   function verificarPrecoEspecialCliente(idCliente, IdProduto:Integer):Real;
   End;
 
 implementation
@@ -32,6 +33,10 @@ function TRepositoryProdutos.checkIfProductHasBeenUsed(Id: String): Boolean;
 var IBQueryResult:TIBQuery;
 begin
   try
+    IBQueryResult:=TIBQuery.Create(nil);
+    IBQueryResult.BufferChunks:=10000;
+    IBQueryResult.FetchAll;
+    IBQueryResult.Database:=Self.Database;
     IBQueryResult.Close;
     IBQueryResult.SQL.Clear;
     IBQueryResult.SQL.Add('SELECT ID_PRODUTO FROM TB_ITENSPEDIDO '+
@@ -205,6 +210,36 @@ begin
 
     end;
   end;
+end;
+
+function TRepositoryProdutos.verificarPrecoEspecialCliente(idCliente,
+  IdProduto: Integer): Real;
+var IBQueryResult:TIBQuery;
+begin
+  try
+    IBQueryResult:=TIBQuery.Create(nil);
+    IBQueryResult.BufferChunks:=10000;
+    IBQueryResult.FetchAll;
+    IBQueryResult.Database:=Self.Database;
+    IBQueryResult.SQL.Clear;
+    IBQueryResult.SQL.Add('SELECT * FROM TB_PRECOSCLI '+
+                           'WHERE ID_CLIENTE=:pIdCliente '+
+                             'AND ID_PRODUTO=:IdPoduto');
+    IBQueryResult.ParamByName('pIdCliente').AsInteger:=idCliente;
+    IBQueryResult.ParamByName('IdPoduto').AsInteger:=IdProduto;
+    IBQueryResult.Open;
+    if IBQueryResult.IsEmpty then
+      Result:=0
+    Else
+      Result:=IBQueryResult.FieldByName('TBPRECLI_PRECO').AsCurrency;
+  except
+    on E: EDatabaseError do
+    begin
+      tFrmMensagens.Mensagem('Erro ao realizar consulta.unit:URepositoryProdutos, Metodo:verificarPrecoEspecialCliente','E',[mbOK], E.Message);
+
+    end;
+  end;
+
 end;
 
 end.
