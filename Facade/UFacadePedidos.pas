@@ -9,6 +9,9 @@ type
    procedure gravarItensPedido(CDSItens:TClientDataSet);
    function retornaIdPedido:Integer;
    function retornaNumeroNovoPedido:String;
+   procedure gravarPedido(CDSItensPedido:TClientDataSet;IDCLIENTE:integer;NOME,ENDERECO,CIDADE,TELEFONE:String
+                                         ;IDPRAZO:Integer;VALTOTAL:Currency;VENC01,VENC02,VENC03,VENC04:Integer;
+                                         IDUSUARIO:Integer;BAIRRO,NUMPED,ESTADO,CEP,OBS,BOLETO:String);
 end;
 
 
@@ -22,6 +25,20 @@ var Controller:TControllerPedidos;
 begin
   Controller:=TControllerPedidos.Create;
   Controller.gravarItensPedido(CDSItens);
+  Controller.Destroy;
+
+end;
+
+procedure TFacadePedidos.gravarPedido(CDSItensPedido:TClientDataSet;IDCLIENTE: integer; NOME, ENDERECO,
+  CIDADE, TELEFONE:String; IDPRAZO: Integer; VALTOTAL: Currency; VENC01, VENC02, VENC03,
+  VENC04: Integer; IDUSUARIO: Integer; BAIRRO,  NUMPED, ESTADO, CEP, OBS, BOLETO: String);
+var Controller:TControllerPedidos;
+begin
+  Controller:=TControllerPedidos.Create;
+  Controller.gravarPedido(CDSItensPedido,IDCLIENTE, NOME, ENDERECO, CIDADE, TELEFONE, IDPRAZO,
+                           VALTOTAL, VENC01, VENC02, VENC03, VENC04,
+                           IDUSUARIO, BAIRRO,  NUMPED, ESTADO, CEP,
+                           OBS, BOLETO);
   Controller.Destroy;
 
 end;

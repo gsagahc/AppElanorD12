@@ -204,6 +204,11 @@
             <Form>ImpressaoEntrada</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="Utils\UStringUtil.pas"/>
+        <DCCReference Include="GUI\UPrintPedidos.pas">
+            <Form>FormPrintPedidos</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

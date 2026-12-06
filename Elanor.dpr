@@ -39,7 +39,9 @@ uses
   UItenVenda in 'Class\UItenVenda.pas',
   UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade},
   UEntredaEstoque in 'GUI\UEntredaEstoque.pas' {FormEntradas},
-  UImpressaoEntradas in 'GUI\UImpressaoEntradas.pas' {ImpressaoEntrada};
+  UImpressaoEntradas in 'GUI\UImpressaoEntradas.pas' {ImpressaoEntrada},
+  UStringUtil in 'Utils\UStringUtil.pas',
+  UPrintPedidos in 'GUI\UPrintPedidos.pas' {FormPrintPedidos};
 
 {$R *.res}
 

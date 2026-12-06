@@ -1,0 +1,43 @@
+unit UPrintPedidos;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, Data.DB, Datasnap.DBClient,
+  Vcl.Imaging.jpeg;
+
+type
+  TFormPrintPedidos = class(TForm)
+    RLReport1: TRLReport;
+    RLBand1: TRLBand;
+    DsPedido: TDataSource;
+    CdsPedido: TClientDataSet;
+    RLImage1: TRLImage;
+    RLLabel1: TRLLabel;
+    RLLabel2: TRLLabel;
+    RLLabel3: TRLLabel;
+    RLLabel4: TRLLabel;
+    RLLabel5: TRLLabel;
+    RLDBText1: TRLDBText;
+    RLLabel6: TRLLabel;
+    RLDBText2: TRLDBText;
+    RLBand2: TRLBand;
+    RLLabel7: TRLLabel;
+    RLDBText3: TRLDBText;
+    RLLabel8: TRLLabel;
+    RLDBText4: TRLDBText;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormPrintPedidos: TFormPrintPedidos;
+
+implementation
+
+{$R *.dfm}
+
+end.

@@ -229,7 +229,14 @@ begin
     IBQueryResult.ParamByName('IdPoduto').AsInteger:=IdProduto;
     IBQueryResult.Open;
     if IBQueryResult.IsEmpty then
-      Result:=0
+    begin
+      IBQueryResult.SQL.Clear;
+      IBQueryResult.SQL.Add('SELECT TBPRD_PRECOVENDA FROM TB_PRODUTOS '+
+                           'WHERE ID_PRODUTO=:IdPoduto');
+      IBQueryResult.ParamByName('IdPoduto').AsInteger:=IdProduto;
+      IBQueryResult.Open;
+      Result:=IBQueryResult.FieldByName('TBPRD_PRECOVENDA').AsCurrency;
+    end
     Else
       Result:=IBQueryResult.FieldByName('TBPRECLI_PRECO').AsCurrency;
   except

@@ -328,7 +328,7 @@ object FrmNPedido: TFrmNPedido
         TabOrder = 0
         OnClick = ButtonItensPedidoClick
       end
-      object Button2: TButton
+      object ButtonRemoveItem: TButton
         Left = 5
         Top = 53
         Width = 38
@@ -336,7 +336,7 @@ object FrmNPedido: TFrmNPedido
         ImageIndex = 2
         Images = FrmPrincipal.PngImageListBotoes
         TabOrder = 1
-        OnClick = Button2Click
+        OnClick = ButtonRemoveItemClick
       end
     end
     object DBGrid1: TDBGrid

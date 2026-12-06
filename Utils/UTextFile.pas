@@ -8,6 +8,7 @@ type TTextFile= class
   function ConsultarUserNameAndPassword(sCaminho:string):TStringList;
   class function replacePontoeVirgula(sTextoOriginal:string):string;
   class function caminhoDaAplicacao:string;
+  function converterStringParaMoeda(const AValue: string): Currency;
 
 end;  
 implementation
@@ -57,6 +58,22 @@ begin
    
   end;
 
+end;
+
+function TTextFile.converterStringParaMoeda(const AValue: string): Currency;
+var
+  NewStr: string;
+  FS: TFormatSettings;
+begin
+
+  NewStr := AValue.Replace('R$', '', [rfReplaceAll, rfIgnoreCase]);
+  NewStr := NewStr.Replace('.', '', [rfReplaceAll]);
+  NewStr := NewStr.Trim;
+
+
+  FS := TFormatSettings.Create('pt-BR');
+
+  Result := StrToCurr(NewStr, FS);
 end;
 
 class function TTextFile.replacePontoeVirgula(sTextoOriginal: string): string;
