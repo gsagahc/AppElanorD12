@@ -156,7 +156,7 @@ object FrmNPedido: TFrmNPedido
     end
     object PngSdBSalvar: TPngSpeedButton
       Left = 769
-      Top = 121
+      Top = 117
       Width = 65
       Height = 57
       ImageIndex = 7
@@ -302,6 +302,18 @@ object FrmNPedido: TFrmNPedido
       Width = 137
       Height = 21
       TabOrder = 13
+    end
+    object ButtonLocalizarCliente: TButton
+      Left = 769
+      Top = 46
+      Width = 65
+      Height = 57
+      Hint = 'Localizar Cliente'
+      ImageAlignment = iaCenter
+      ImageIndex = 1
+      Images = FrmPrincipal.PngImageListBotoes
+      TabOrder = 14
+      OnClick = ButtonLocalizarClienteClick
     end
   end
   object PanelProdutos: TPanel

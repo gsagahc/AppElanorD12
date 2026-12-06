@@ -1,6 +1,7 @@
 object FormPrintPedidos: TFormPrintPedidos
   Left = 0
   Top = 0
+  BorderStyle = bsSingle
   Caption = 'Impress'#227'o de pedidos'
   ClientHeight = 441
   ClientWidth = 645
@@ -11,7 +12,7 @@ object FormPrintPedidos: TFormPrintPedidos
   Font.Name = 'Segoe UI'
   Font.Style = []
   TextHeight = 15
-  object RLReport1: TRLReport
+  object RLReportPedido: TRLReport
     Left = -8
     Top = 0
     Width = 794
@@ -243,43 +244,55 @@ object FormPrintPedidos: TFormPrintPedidos
       Height = 128
       BandType = btTitle
       object RLLabel7: TRLLabel
-        Left = 16
+        Left = 3
         Top = 6
-        Width = 42
+        Width = 45
         Height = 16
         Caption = 'Nome:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
       end
       object RLDBText3: TRLDBText
-        Left = 64
+        Left = 51
         Top = 6
-        Width = 422
+        Width = 414
         Height = 16
+        AutoSize = False
+        DataField = 'TBPED_NOME'
+        DataSource = DsPedido
         Text = ''
       end
       object RLLabel8: TRLLabel
-        Left = 492
+        Left = 471
         Top = 6
-        Width = 37
+        Width = 40
         Height = 16
         Caption = 'Fone:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
       end
       object RLDBText4: TRLDBText
-        Left = 530
+        Left = 514
         Top = 6
-        Width = 70
+        Width = 92
         Height = 16
+        AutoSize = False
+        DataField = 'TBPED_TELEFONE'
+        DataSource = DsPedido
         Text = ''
       end
     end
   end
   object DsPedido: TDataSource
     Left = 136
-    Top = 24
-  end
-  object CdsPedido: TClientDataSet
-    Aggregates = <>
-    Params = <>
-    Left = 168
     Top = 24
   end
 end

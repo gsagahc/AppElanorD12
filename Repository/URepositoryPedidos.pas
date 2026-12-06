@@ -16,6 +16,8 @@ Type
                                          ;IDPRAZO:Integer;VALTOTAL:Currency;VENC01,VENC02,VENC03,VENC04:Integer;
                                          IDUSUARIO:Integer;BAIRRO,NUMPED,ESTADO,CEP,OBS,BOLETO:String);
     function retornaDataSetConsultaPedido(IdPedido:Integer):TDataSet;
+    function retornaIdPedidoPeloDO(DoPedido:String):Integer;
+
   end;
 
 implementation
@@ -231,8 +233,7 @@ begin
     IBQueryResult.Open;
     if not IBQueryResult.IsEmpty then
     begin
-      DSPedido.DataSource.DataSet:=IBQueryResult;
-      Result:=DSPedido;
+     Result:=IBQueryResult;
     end;
   except
       on E: EDatabaseError do
@@ -267,6 +268,34 @@ begin
         abort;
       end;
   end;
+end;
+
+function TRepositoryPedidos.retornaIdPedidoPeloDO(DoPedido: String): Integer;
+var IBQueryResult:TIBQuery;
+    NumPed:Integer;
+begin
+  try
+    IBQueryResult:=TIBQuery.Create(nil);
+    IBQueryResult.BufferChunks:=10000;
+    IBQueryResult.FetchAll;
+    IBQueryResult.Database:=Self.Database;
+    IBQueryResult.SQL.Clear;
+    IBQueryResult.SQL.Add('SELECT ID_PEDIDO '+
+                          'FROM TB_PEDIDOS '+
+                          'WHERE TBPED_NUMPED=:pNumPed');
+    IBQueryResult.ParamByName('pNumPed').AsString:=AnsiUpperCase(DoPedido);
+    IBQueryResult.Open;
+    NumPed:=  IBQueryResult.FieldByName('ID_PEDIDO').AsInteger;
+    Result:=NumPed;
+    except
+    on E: EDatabaseError do
+    begin
+      tFrmMensagens.Mensagem('Erro ao consultar pedido.unit:URepositoryPedidos, Metodo:retornaIdPedidoPeloDO','E',[mbOK], E.Message);
+    end;
+
+
+  end;
+
 end;
 
 function TRepositoryPedidos.retornaNumeroNovoPedido: String;

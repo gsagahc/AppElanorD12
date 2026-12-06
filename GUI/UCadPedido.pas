@@ -62,6 +62,7 @@ type
     ButtonRemoveItem: TButton;
     FieldEditTelefone: TFieldEdit;
     Label11: TLabel;
+    ButtonLocalizarCliente: TButton;
     Function AtualizaEstoque(pEstoque:TObject ; Quantidade:Integer; Operacao:String):Boolean;
     procedure FormShow(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
@@ -76,7 +77,6 @@ type
       Shift: TShiftState);
     procedure LimparDBEdits;
     procedure PngSdBCancelarClick(Sender: TObject);
-    procedure FieldEditClienteExit(Sender: TObject);
     procedure carregarComboboxPrazos;
     procedure FormCreate(Sender: TObject);
     procedure FieldComboBoxPrazoCloseUp(Sender: TObject);
@@ -84,6 +84,9 @@ type
     procedure ButtonRemoveItemClick(Sender: TObject);
     procedure PngSdBSalvarClick(Sender: TObject);
     procedure RadioGroupBoletoClick(Sender: TObject);
+    procedure ButtonLocalizarClienteClick(Sender: TObject);
+    procedure BuscarCliente(NomeCliente:String);
+    procedure FieldEditClienteExit(Sender: TObject);
   private
     { Private declarations }
     QuantItens:Integer;
@@ -117,7 +120,9 @@ UFacadeEstoque,
 UQuantidade,
 UFacadeProducts,
 UFacadePedidos,
-UStringUtil;
+UStringUtil,
+UPrintPedidos,
+UBuscarClientes;
 
 
 
@@ -145,7 +150,10 @@ begin
       NumParcelas :=0;
       If (FieldEditCliente.Text=EmptyStr) Or (FieldComboBoxPrazo.Text=EmptyStr) Or
          (CDSItensPedido.IsEmpty ) Then
-        tFrmMensagens.Mensagem('Pedido incompleto, favor verificar.' ,'E',[mbOK])
+      begin
+         tFrmMensagens.Mensagem('Pedido incompleto, favor verificar.' ,'E',[mbOK]);
+         Exit;
+      end
       Else
       Begin
        //Não gerar contarec se for boleto.
@@ -169,12 +177,15 @@ begin
                                   NumPed,FieldEditUF.Text,FieldEditCEP.Text,fldtOBS.Text, sBoleto);
 
                      
-
-
+        Application.CreateForm(TFormPrintPedidos, FormPrintPedidos);
+        FormPrintPedidos.carregarDadosPedido(IdPedido);
+        FormPrintPedidos.RLReportPedido.PreviewModal;
+        FormPrintPedidos.Free;
+        Close;
       End;
     End;
     finally
-      Close;
+
     end;
 
   End;
@@ -187,6 +198,46 @@ begin
     sBoleto:='S'
   Else
     sBoleto:='N';
+
+end;
+
+procedure TFrmNPedido.BuscarCliente(NomeCliente:String);
+var FacadeCli:TFacadeClientes;
+    FacadePrazo:TFacadePrazos;
+begin
+  if NomeCliente<> EmptyStr then
+  begin
+    dsCDSCliente:=TClientDataSet(FacadeCli.retornaDadosCliente(NomeCliente));
+    if not dsCDSCliente.IsEmpty then
+    begin
+      FieldEditCliente.Text        :=dsCDSCliente.FieldByName('TBCLI_NOME').AsString;
+      FieldEditEndereco.Text       :=dsCDSCliente.FieldByName('TBCLI_ENDERECO').AsString;
+      FieldEditCEP.Text            :=dsCDSCliente.FieldByName('CEP').AsString;
+      FieldEditBairro.Text         :=dsCDSCliente.FieldByName('TBCLI_BAIRRO').AsString;
+      FieldEditCidade.Text         :=dsCDSCliente.FieldByName('TBCLI_CIDADE').AsString;
+      FieldEditUF.Text             :=dsCDSCliente.FieldByName('TBCLI_ESTADO').AsString;
+      FieldEditTelefone.text       :=dsCDSCliente.FieldByName('TBCLI_TELEFONE').AsString;
+      if dsCDSCliente.FieldByName('TBCLI_BOLETO').AsString='S' then
+      begin
+        RadioGroupBoleto.ItemIndex:=0;
+        sBoleto:='S';
+      end
+      Else
+      begin
+        RadioGroupBoleto.ItemIndex:=1;
+        sBoleto:='N';
+      end;
+
+      FieldComboBoxPrazo.ItemIndex :=
+                                   FieldComboBoxPrazo.Items.IndexOf(FacadePrazo.resultPrazoName(
+                                   dsCDSCliente.FieldByName('ID_PRAZO').AsInteger));
+     idCliente:=dsCDSCliente.FieldByName('ID_CLIENTE').AsInteger;
+     if  FieldComboBoxPrazo.ItemIndex>-1 then
+      CalculaPrazos(TComboboxItem(FieldComboBoxPrazo.Items.Objects
+                   [FieldComboBoxPrazo.Items.IndexOf(FieldComboBoxPrazo.Text)]));
+
+    end;
+  end;
 
 end;
 
@@ -210,58 +261,89 @@ Begin
     Application.CreateForm(TFrmBuscarItensVenda, FrmBuscarItensVenda);
     FrmBuscarItensVenda.Caption := 'Localizar produto';
     FrmBuscarItensVenda.ShowModal;
-    ItenVenda:=TItenVenda.Create;
-    ItenVenda.Id_produto := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('ID_PRODUTO').AsInteger;
-    ItenVenda.Nome       := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_NOME').AsString;
-    ItenVenda.Unidade    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_UNIDADE').AsString;
-    ItenVenda.Cadarco    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('SNCADARCO').AsBoolean;
-    ItenVenda.ValUnitario:=  FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_PRECOVENDA').AsCurrency;
-    ItenVenda.IdPedido   := IdPedido;
-    if idCliente <> 0 then
+    if Assigned(FrmBuscarItensVenda.DSGrid.DataSet ) And (Not FrmBuscarItensVenda.DSGrid.DataSet.IsEmpty) then
     begin
-      ItenVenda.ValUnitario:= FacadeProduto.verificarPrecoEspecialCliente(idCliente,ItenVenda.Id_produto);
-    end
-    else
-      ItenVenda.ValUnitario:= FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_PRECOVENDA').AsCurrency;
-    If  ItenVenda.Id_produto <>0 then
-    begin
-    // try
-       Begin
-         Application.CreateForm(TFrmQuantidade, FrmQuantidade);
-         FrmQuantidade.ShowModal;
-         Quantidade := StrToFloat(FrmQuantidade.NumEdtQuant.Text);
-         FreeAndNil(FrmQuantidade);
-         If Quantidade > 0 Then
+      ItenVenda:=TItenVenda.Create;
+      ItenVenda.Id_produto := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('ID_PRODUTO').AsInteger;
+      ItenVenda.Nome       := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_NOME').AsString;
+      ItenVenda.Unidade    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_UNIDADE').AsString;
+      ItenVenda.Cadarco    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('SNCADARCO').AsBoolean;
+      ItenVenda.ValUnitario:=  FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_PRECOVENDA').AsCurrency;
+      ItenVenda.IdPedido   := IdPedido;
+      if idCliente <> 0 then
+      begin
+        ItenVenda.ValUnitario:= FacadeProduto.verificarPrecoEspecialCliente(idCliente,ItenVenda.Id_produto);
+      end
+      else
+        ItenVenda.ValUnitario:= FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_PRECOVENDA').AsCurrency;
+      If  ItenVenda.Id_produto <>0 then
+      begin
+      // try
          Begin
-           IsNumber :=True;
-           QuantItens:=QuantItens+1;
-           CDSItensPedido.Append;
-           CDSItensPedidoTBITPED_QUANT.Value      := Quantidade;
-           CDSItensPedidoID_PEDIDO.AsInteger      := IdPedido;
-           CDSItensPedidoNOME_PRODUTO.AsString    := ItenVenda.Nome ;
-           CDSItensPedidoID_PRODUTO.AsInteger     := ItenVenda.Id_produto;
-           CDSItensPedidoTBITPED_VALUNI.AsCurrency:= ItenVenda.ValUnitario;
-           CDSItensPedidoTBITPED_VALTOT.AsCurrency:= ItenVenda.ValUnitario*Quantidade;
-           If ItenVenda.Cadarco  Then
+           Application.CreateForm(TFrmQuantidade, FrmQuantidade);
+           FrmQuantidade.ShowModal;
+           Quantidade := StrToFloat(FrmQuantidade.NumEdtQuant.Text);
+           FreeAndNil(FrmQuantidade);
+           If Quantidade > 0 Then
            Begin
-             CDSItensPedidoTAMANHO.AsString :=ItenVenda.Tamanho;
-             CDSItensPedidoTBITPED_UNIDADE.AsString:='UN';
-            End
-            Else
-              CDSItensPedidoTBITPED_UNIDADE.AsString:=ItenVenda.Unidade;
-         End;
+             IsNumber :=True;
+             QuantItens:=QuantItens+1;
+             CDSItensPedido.Append;
+             CDSItensPedidoTBITPED_QUANT.Value      := Quantidade;
+             CDSItensPedidoID_PEDIDO.AsInteger      := IdPedido;
+             CDSItensPedidoNOME_PRODUTO.AsString    := ItenVenda.Nome ;
+             CDSItensPedidoID_PRODUTO.AsInteger     := ItenVenda.Id_produto;
+             CDSItensPedidoTBITPED_VALUNI.AsCurrency:= ItenVenda.ValUnitario;
+             CDSItensPedidoTBITPED_VALTOT.AsCurrency:= ItenVenda.ValUnitario*Quantidade;
+             If ItenVenda.Cadarco  Then
+             Begin
+               CDSItensPedidoTAMANHO.AsString :=ItenVenda.Tamanho;
+               CDSItensPedidoTBITPED_UNIDADE.AsString:='UN';
+              End
+              Else
+                CDSItensPedidoTBITPED_UNIDADE.AsString:=ItenVenda.Unidade;
+           End;
 
-       End;
+         End;
+      end;
     end;
+    atualizarTotal;
   End;
   FrmBuscarItensVenda.Free;
   Estoque.Free;
   FrmQuantidade.Free;
   PngSdBSalvar.Enabled:=True;
-  atualizarTotal;
+
 end;
 
 
+
+procedure TFrmNPedido.ButtonLocalizarClienteClick(Sender: TObject);
+var FacadePrazo:TFacadePrazos;
+begin
+  Application.CreateForm(TFrmBuscarCli, FrmBuscarCli);
+  FrmBuscarCli.ShowModal;
+  if Assigned(FrmBuscarCli.DSGrid.DataSet) And (Not FrmBuscarCli.DSGrid.DataSet.IsEmpty)then
+  begin
+    FieldEditCliente.Text := FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_NOME').ASString;
+    FieldEditEndereco.Text:= FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_ENDERECO').ASString;
+    FieldEditBairro.Text  := FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_BAIRRO').ASString;
+    FieldEditCidade.Text  := FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_CIDADE').ASString;
+    FieldEditUF.Text      := FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_ESTADO').ASString;
+    FieldEditTelefone.Text:= FrmBuscarCli.DSGrid.DataSet.FieldByName('TBCLI_TELEFONE').ASString;
+    FieldComboBoxPrazo.ItemIndex :=
+                                   FieldComboBoxPrazo.Items.IndexOf(FacadePrazo.resultPrazoName(
+                                   FrmBuscarCli.DSGrid.DataSet.FieldByName('ID_PRAZO').ASInteger));
+    idCliente:=FrmBuscarCli.DSGrid.DataSet.FieldByName('ID_CLIENTE').ASInteger;
+    if  FieldComboBoxPrazo.ItemIndex>-1 then
+      CalculaPrazos(TComboboxItem(FieldComboBoxPrazo.Items.Objects
+                   [FieldComboBoxPrazo.Items.IndexOf(FieldComboBoxPrazo.Text)]));
+
+  end;
+
+
+  FrmBuscarCli.Free;
+end;
 
 procedure TFrmNPedido.ButtonRemoveItemClick(Sender: TObject);
 begin
@@ -382,42 +464,8 @@ begin
 end;
 
 procedure TFrmNPedido.FieldEditClienteExit(Sender: TObject);
-var FacadeCli:TFacadeClientes;
-    FacadePrazo:TFacadePrazos;
 begin
-  if FieldEditCliente.Text<> EmptyStr then
-  begin
-    dsCDSCliente:=TClientDataSet(FacadeCli.retornaDadosCliente(FieldEditCliente.Text));
-    if not dsCDSCliente.IsEmpty then
-    begin
-      FieldEditCliente.Text        :=dsCDSCliente.FieldByName('TBCLI_NOME').AsString;
-      FieldEditEndereco.Text       :=dsCDSCliente.FieldByName('TBCLI_ENDERECO').AsString;
-      FieldEditCEP.Text            :=dsCDSCliente.FieldByName('CEP').AsString;
-      FieldEditBairro.Text         :=dsCDSCliente.FieldByName('TBCLI_BAIRRO').AsString;
-      FieldEditCidade.Text         :=dsCDSCliente.FieldByName('TBCLI_CIDADE').AsString;
-      FieldEditUF.Text             :=dsCDSCliente.FieldByName('TBCLI_ESTADO').AsString;
-      FieldEditTelefone.text       :=dsCDSCliente.FieldByName('TBCLI_TELEFONE').AsString;
-      if dsCDSCliente.FieldByName('TBCLI_BOLETO').AsString='S' then
-      begin
-        RadioGroupBoleto.ItemIndex:=0;
-        sBoleto:='S';
-      end
-      Else
-      begin
-        RadioGroupBoleto.ItemIndex:=1;
-        sBoleto:='N';
-      end;
-
-      FieldComboBoxPrazo.ItemIndex :=
-                                   FieldComboBoxPrazo.Items.IndexOf(FacadePrazo.resultPrazoName(
-                                   dsCDSCliente.FieldByName('ID_PRAZO').AsInteger));
-     idCliente:=dsCDSCliente.FieldByName('ID_CLIENTE').AsInteger;
-     if  FieldComboBoxPrazo.ItemIndex>-1 then
-      CalculaPrazos(TComboboxItem(FieldComboBoxPrazo.Items.Objects
-                   [FieldComboBoxPrazo.Items.IndexOf(FieldComboBoxPrazo.Text)]));
-
-    end;
-  end;
+  BuscarCliente(FieldEditCliente.text);
 end;
 
 procedure TFrmNPedido.FormCreate(Sender: TObject);
@@ -557,15 +605,15 @@ end;
 procedure TFrmNPedido.FormKeyUp(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
-//  Case Key of
-////   113: PNGButton1Click(Self);  //Localizar  Cliente   F2
-////   114: PNGButton4Click(Self);  //Cancelar ou Voltar   F3
-////   115: PNGBNovoProdClick(Self); //Adicionar produto   F4
-////   116: if PNGBRemoverProd.Enabled then  //Remover produto  F5
-////           PNGBRemoverProdClick(Self);
-////   117: PNGButton5Click(Self);    //Salvar    F6
-////   118: PNGBAtualizarClick(Self); // Atualizar valores F7
-// end;
+  Case Key of
+   113: ButtonLocalizarClienteClick(Self);  //Localizar  Cliente   F2
+   114: PngSdBCancelarClick(Self);  //Cancelar ou Voltar   F3
+   115: ButtonItensPedidoClick(Self); //Adicionar produto   F4
+   116: if ButtonRemoveItem.Enabled then  //Remover produto  F5
+        ButtonRemoveItemClick(Self);
+   117: PngSdBSalvarClick(Self);    //Salvar    F6
+   118: PNGBAtualizarClick(Self); // Atualizar valores F7
+  end;
 end;
 
 procedure TFrmNPedido.LimparDBEdits;

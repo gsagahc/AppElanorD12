@@ -12,6 +12,8 @@ type
    procedure gravarPedido(CDSItensPedido:TClientDataSet;IDCLIENTE:integer;NOME,ENDERECO,CIDADE,TELEFONE:String
                                          ;IDPRAZO:Integer;VALTOTAL:Currency;VENC01,VENC02,VENC03,VENC04:Integer;
                                          IDUSUARIO:Integer;BAIRRO,NUMPED,ESTADO,CEP,OBS,BOLETO:String);
+   function retornaDataSetConsultaPedido(IdPedido:Integer):TDataSet;
+   function retornaIdPedidoPeloDO(DoPedido:String):Integer;
 end;
 
 
@@ -43,11 +45,28 @@ begin
 
 end;
 
+function TFacadePedidos.retornaDataSetConsultaPedido(
+  IdPedido: Integer): TDataSet;
+var Controller:TControllerPedidos;
+begin
+  Controller:=TControllerPedidos.Create;
+  Result:=Controller.retornaDataSetConsultaPedido(IdPedido);
+  Controller.Destroy;
+end;
+
 function TFacadePedidos.retornaIdPedido: Integer;
 var Controller:TControllerPedidos;
 begin
   Controller:=TControllerPedidos.Create;
   Result:=Controller.retornaIdPedido;
+  Controller.Destroy;
+end;
+
+function TFacadePedidos.retornaIdPedidoPeloDO(DoPedido: String): Integer;
+var Controller:TControllerPedidos;
+begin
+  Controller:=TControllerPedidos.Create;
+  Result:=Controller.retornaIdPedidoPeloDO(DoPedido);
   Controller.Destroy;
 end;
 
@@ -57,7 +76,6 @@ begin
   Controller:=TControllerPedidos.Create;
   Result:=Controller.retornaNumeroNovoPedido;
   Controller.Destroy;
-
 end;
 
 end.

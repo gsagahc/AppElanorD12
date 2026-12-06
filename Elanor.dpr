@@ -41,7 +41,8 @@ uses
   UEntredaEstoque in 'GUI\UEntredaEstoque.pas' {FormEntradas},
   UImpressaoEntradas in 'GUI\UImpressaoEntradas.pas' {ImpressaoEntrada},
   UStringUtil in 'Utils\UStringUtil.pas',
-  UPrintPedidos in 'GUI\UPrintPedidos.pas' {FormPrintPedidos};
+  UPrintPedidos in 'GUI\UPrintPedidos.pas' {FormPrintPedidos},
+  UPrintPedido in 'GUI\UPrintPedido.pas' {FormImpressaoPedido};
 
 {$R *.res}
 

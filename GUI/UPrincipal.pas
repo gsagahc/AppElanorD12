@@ -103,10 +103,10 @@ type
     Enroladores1: TMenuItem;
     Configuraes1: TMenuItem;
     ToolBar1: TToolBar;
-    PngImageListBotoes: TPngImageList;
     PngImageCollection1: TPngImageCollection;
     TBClientes: TToolButton;
     ImageList3: TImageList;
+    PngImageListBotoes: TPngImageList;
     procedure Produtos1Click(Sender: TObject);
     procedure ToolButton1Click(Sender: TObject);
     procedure ToolButton4Click(Sender: TObject);
@@ -222,7 +222,7 @@ implementation
 
 uses
 uMensagens, Math,UParametrosConfig, UFacadeConfiguracoes,
-UCadPadrao,UCadProdutos, uCadClientes, UCadPrazos, UCadPedido;
+UCadPadrao,UCadProdutos, uCadClientes, UCadPrazos, UCadPedido, UPrintPedido;
    
 
 {$R *.dfm}
@@ -431,34 +431,11 @@ procedure TFrmPrincipal.Reimprimir1Click(Sender: TObject);
 var idPedido:Integer;
     StrNumPed:String;
 begin
-//  Application.CreateForm(TFrmNumPed,FrmNumPed);
-//
-//  FrmNumPed.ShowModal;
-//  StrNumped:=FrmNumPed.NumPed1.Text;
-//  FreeAndNil(FrmNumPed);
-//
-//  if not IBTMain.Active Then
-//    IBTMain.StartTransaction;
-//  IBSQLUTIL.Close;
-//  IBSQLUTIL.Sql.Clear;
-//  IBSQLUTIL.SQL.add('SELECT ID_PEDIDO '+
-//                    'FROM TB_PEDIDOS '+
-//                     'WHERE TBPED_NUMPED=:pNumPed');
-//  IBSQLUTIL.ParamByName('pNumPed').AsString:=AnsiUpperCase(StrNumPed);
-//  IBSQLUTIL.ExecQuery;
-//  If Not IBSQLUTIL.Eof Then
-//  Begin
-//
-//    Application.CreateForm(TFrmImprePedidos, FrmImprePedidos);
-//    StatusBar1.Panels.Items[5].Text:= FrmImprePedidos.Caption;
-//    FrmImprePedidos.IBQImpressaoPed.ParamByName('pIDPedido').AsInteger:=IBSQLUTIL.FieldByName('ID_PEDIDO').AsInteger;
-//    FrmImprePedidos.IBQImpressaoPed.Open;
-//    FrmImprePedidos.MontarCDs;
-//
-//    //FrmImprePedidos.QuickRepEmpresa.Prepare;
-//    FrmImprePedidos.QuickRepEmpresa.PreviewModal; //Empresa
-//    {if (tFrmMensagens.Mensagem('Deleja imprimir a via do cliente?','Q',[mbSim, mbNao])) then
-//      FrmImprePedidos.QuickRepCliente.PreviewModal; //Cliente}
+  Application.CreateForm(TFormImpressaoPedido,FormImpressaoPedido);
+  FormImpressaoPedido.ShowModal;
+  StrNumped:=FormImpressaoPedido.NumPedido.Text;
+  FreeAndNil(FormImpressaoPedido);
+
 //  End
 //  Else
 //    tFrmMensagens.Mensagem('Pedido não localizado, favor confirmar o número da DO. '+

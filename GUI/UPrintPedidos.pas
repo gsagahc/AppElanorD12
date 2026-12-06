@@ -9,10 +9,9 @@ uses
 
 type
   TFormPrintPedidos = class(TForm)
-    RLReport1: TRLReport;
+    RLReportPedido: TRLReport;
     RLBand1: TRLBand;
     DsPedido: TDataSource;
-    CdsPedido: TClientDataSet;
     RLImage1: TRLImage;
     RLLabel1: TRLLabel;
     RLLabel2: TRLLabel;
@@ -30,6 +29,7 @@ type
   private
     { Private declarations }
   public
+    procedure carregarDadosPedido(IdPedido:Integer);
     { Public declarations }
   end;
 
@@ -37,7 +37,16 @@ var
   FormPrintPedidos: TFormPrintPedidos;
 
 implementation
+Uses UFacadePedidos;
 
 {$R *.dfm}
+
+{ TFormPrintPedidos }
+
+procedure TFormPrintPedidos.carregarDadosPedido(IdPedido: Integer);
+var FacadePedido:TFacadePedidos;
+begin
+  DSPedido.DataSet:=TDataSet(FacadePedido.retornaDataSetConsultaPedido(IdPedido));
+end;
 
 end.

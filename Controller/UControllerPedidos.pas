@@ -12,6 +12,8 @@ Type
   procedure gravarPedido(CDSItensPedido:TClientDataSet;IDCLIENTE:integer;NOME,ENDERECO,CIDADE,TELEFONE:String
                                          ;IDPRAZO:Integer;VALTOTAL:Currency;VENC01,VENC02,VENC03,VENC04:Integer;
                                          IDUSUARIO:Integer;BAIRRO,NUMPED,ESTADO,CEP,OBS,BOLETO:String);
+  function retornaDataSetConsultaPedido(IdPedido:Integer):TDataSet;
+  function retornaIdPedidoPeloDO(DoPedido:String):Integer;
  end;
 implementation
 Uses URepositoryPedidos;
@@ -37,11 +39,28 @@ begin
    Repository.Destroy;
 end;
 
+function TControllerPedidos.retornaDataSetConsultaPedido(
+  IdPedido: Integer): TDataSet;
+var Repository:TRepositoryPedidos;
+begin
+   Repository:=TRepositoryPedidos.Create;
+   Result:=Repository.retornaDataSetConsultaPedido(IdPedido);
+   Repository.Destroy;
+end;
+
 function TControllerPedidos.retornaIdPedido: Integer;
 var Repository:TRepositoryPedidos;
 begin
    Repository:=TRepositoryPedidos.Create;
    Result:=Repository.retornaIdPedido;
+   Repository.Destroy;
+end;
+
+function TControllerPedidos.retornaIdPedidoPeloDO(DoPedido: String): Integer;
+var Repository:TRepositoryPedidos;
+begin
+   Repository:=TRepositoryPedidos.Create;
+   Result:=Repository.retornaIdPedidoPeloDO(DoPedido);
    Repository.Destroy;
 end;
 
