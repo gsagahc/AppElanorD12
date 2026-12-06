@@ -37,7 +37,9 @@ uses
   UBuscarPadrao in 'GUI\UBuscarPadrao.pas' {FrmBuscarPrd},
   UBuscarItensVenda in 'GUI\UBuscarItensVenda.pas' {FrmBuscarItensVenda},
   UItenVenda in 'Class\UItenVenda.pas',
-  UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade};
+  UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade},
+  UEntredaEstoque in 'GUI\UEntredaEstoque.pas' {FormEntradas},
+  UImpressaoEntradas in 'GUI\UImpressaoEntradas.pas' {ImpressaoEntrada};
 
 {$R *.res}
 

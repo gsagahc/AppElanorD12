@@ -93,7 +93,7 @@ object FrmNPedido: TFrmNPedido
       ParentFont = False
     end
     object Label6: TLabel
-      Left = 307
+      Left = 300
       Top = 88
       Width = 40
       Height = 13
@@ -106,7 +106,7 @@ object FrmNPedido: TFrmNPedido
       ParentFont = False
     end
     object Label7: TLabel
-      Left = 687
+      Left = 576
       Top = 88
       Width = 17
       Height = 13
@@ -165,6 +165,19 @@ object FrmNPedido: TFrmNPedido
       StyleName = 'Windows'
       OnClick = PngSdBSalvarClick
     end
+    object Label11: TLabel
+      Left = 608
+      Top = 88
+      Width = 51
+      Height = 13
+      Caption = 'Telefone'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
     object RadioGroupBoleto: TRadioGroup
       Left = 576
       Top = 168
@@ -186,6 +199,7 @@ object FrmNPedido: TFrmNPedido
       ParentFont = False
       TabOrder = 11
       TabStop = True
+      OnClick = RadioGroupBoletoClick
     end
     object FieldEditCliente: TFieldEdit
       Left = 24
@@ -214,22 +228,22 @@ object FrmNPedido: TFrmNPedido
     object FieldEditBairro: TFieldEdit
       Left = 24
       Top = 104
-      Width = 277
+      Width = 270
       Height = 21
       CharCase = ecUpperCase
       TabOrder = 3
     end
     object FieldEditCidade: TFieldEdit
-      Left = 307
+      Left = 300
       Top = 104
-      Width = 374
+      Width = 270
       Height = 21
       TabOrder = 4
     end
     object FieldEditUF: TFieldEdit
-      Left = 687
+      Left = 576
       Top = 104
-      Width = 58
+      Width = 26
       Height = 21
       CharCase = ecUpperCase
       TabOrder = 5
@@ -282,6 +296,13 @@ object FrmNPedido: TFrmNPedido
       Height = 21
       TabOrder = 12
     end
+    object FieldEditTelefone: TFieldEdit
+      Left = 608
+      Top = 104
+      Width = 137
+      Height = 21
+      TabOrder = 13
+    end
   end
   object PanelProdutos: TPanel
     Left = 0
@@ -297,7 +318,7 @@ object FrmNPedido: TFrmNPedido
       Height = 203
       Align = alRight
       TabOrder = 0
-      object Button1: TButton
+      object ButtonItensPedido: TButton
         Left = 5
         Top = 5
         Width = 38
@@ -305,7 +326,7 @@ object FrmNPedido: TFrmNPedido
         ImageIndex = 0
         Images = FrmPrincipal.PngImageListBotoes
         TabOrder = 0
-        OnClick = Button1Click
+        OnClick = ButtonItensPedidoClick
       end
       object Button2: TButton
         Left = 5

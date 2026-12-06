@@ -106,7 +106,7 @@
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <DCC_UnitSearchPath>C:\Components\Elanor;C:\Projects\AppElanorD12\Controller;C:\Projects\AppElanorD12\DBConnect;C:\Projects\AppElanorD12\Facade;C:\Projects\AppElanorD12\Parametros;C:\Projects\AppElanorD12\Repository;C:\Projects\AppElanorD12\Utils;C:\git_repository\AppElanorD12\Class;C:\Components\pngdelphi\Source;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>C:\Components\Elanor;C:\git_repository\AppElanorD12\Class;C:\Components\pngdelphi\Source;C:\git_repository\AppElanorD12\GUI;C:\git_repository\AppElanorD12\Controller;C:\git_repository\AppElanorD12\DBConnect;C:\git_repository\AppElanorD12\Facade;C:\git_repository\AppElanorD12\Repository;C:\git_repository\AppElanorD12\Utils;C:\git_repository\AppElanorD12\Parametros;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
@@ -194,6 +194,14 @@
         <DCCReference Include="Class\UItenVenda.pas"/>
         <DCCReference Include="GUI\UQuantidade.pas">
             <Form>FrmQuantidade</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="GUI\UEntredaEstoque.pas">
+            <Form>FormEntradas</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="GUI\UImpressaoEntradas.pas">
+            <Form>ImpressaoEntrada</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

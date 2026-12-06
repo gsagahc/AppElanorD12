@@ -11,8 +11,9 @@ Type TItenVenda = Class
      Unidade:String;
      Cadarco:Boolean;
      ValUnitario:Real;
+     IdPedido:Integer;
      constructor Create();overload;
-     constructor Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque:integer; Cadarco:boolean; ValUnitario:Real);overload;
+     constructor Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque,IdPedido:integer; Cadarco:boolean; ValUnitario:Real);overload;
 
 End;
 
@@ -20,7 +21,7 @@ implementation
 
 { TPrazo }
 
-constructor TItenVenda.Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque:integer; Cadarco:boolean; ValUnitario:Real );
+constructor TItenVenda.Create(Nome, Tamanho, Formato, Unidade: string;Id_produto,Id_estoque,IdPedido:integer; Cadarco:boolean; ValUnitario:Real );
 begin
   Self.Nome:=Nome;
   Self.Tamanho:=Tamanho;
@@ -28,6 +29,7 @@ begin
   Self.Unidade:=Unidade;
   Self.Id_produto:=Id_produto;
   Self.Cadarco:=Cadarco;
+  Self.IdPedido:=IdPedido;
 end;
 constructor TItenVenda.Create( );
 begin

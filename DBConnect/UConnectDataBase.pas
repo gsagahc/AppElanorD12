@@ -25,9 +25,8 @@ begin
     DbMain:=TIBDatabase.Create(nil);
     DbMain.DatabaseName:=sConfig.ConsultarBanco(sCaminho);
     DbMain.LoginPrompt:=False;
-    slParams:=sConfig.ConsultarUserNameAndPassword(sCaminho);
-    DbMain.Params.Add(slParams[0]);
-    DbMain.Params.Add(slParams[1]);
+    DbMain.Params.Add('user_name=sysdba');
+    DbMain.Params.Add('password=P4o3l8l1@@');
     DefaultTRansaction:=TIBTransaction.Create(nil);
     DbMain.DefaultTransaction:=DefaultTRansaction;
     DbMain.Connected:=True;

@@ -58,14 +58,12 @@ type
     fldtPrazo3: TFieldEdit;
     fldtOBS: TFieldEdit;
     PngSdBSalvar: TPngSpeedButton;
-    Button1: TButton;
+    ButtonItensPedido: TButton;
     Button2: TButton;
-    procedure PNGButton4Click(Sender: TObject);
-    procedure PNGButton1Click(Sender: TObject);
-    procedure PNGButton5Click(Sender: TObject);
-    Function AtualizaEstoque(pEstoque:TObject ; Quantidade:Real; Operacao:String):Boolean;
+    FieldEditTelefone: TFieldEdit;
+    Label11: TLabel;
+    Function AtualizaEstoque(pEstoque:TObject ; Quantidade:Integer; Operacao:String):Boolean;
     procedure FormShow(Sender: TObject);
-    Function NumPed:String;
     procedure PNGBRemoverProdClick(Sender: TObject);
     procedure DBEditCliExit(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
@@ -85,9 +83,10 @@ type
     procedure carregarComboboxPrazos;
     procedure FormCreate(Sender: TObject);
     procedure FieldComboBoxPrazoCloseUp(Sender: TObject);
-    procedure Button1Click(Sender: TObject);
+    procedure ButtonItensPedidoClick(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure PngSdBSalvarClick(Sender: TObject);
+    procedure RadioGroupBoletoClick(Sender: TObject);
   private
     { Private declarations }
     QuantItens:Integer;
@@ -97,6 +96,8 @@ type
     bVisualizaImpressao,
     bGerarContaRec: Boolean;
     idCliente:Integer;
+    NumPed:String;
+    Boleto:Boolean;
   public
      StrFormato:String;
      StrTamanho:String;
@@ -115,48 +116,13 @@ UBuscarItensVenda,
 UPrincipal,
 UFacadeEstoque,
 UQuantidade,
-UFacadeProducts;
+UFacadeProducts,
+UFacadePedidos;
 
 
 
 
 {$R *.dfm}
-
-procedure TFrmNPedido.PNGButton4Click(Sender: TObject);
-begin
-//  IBTbPedidos.Cancel;
-//  IBTbItensPedido.Cancel;
-//  CDSItensPedido.EmptyDataSet;
-//  If FrmPrincipal.IBTMain.InTransaction  Then
-//    FrmPrincipal.IBTMain.Rollback;
-//  Close;
-end;
-
-procedure TFrmNPedido.PNGButton1Click(Sender: TObject);
-begin
-//  Application.CreateForm(TFrmBuscarCliente, FrmBuscarCliente);
-//  FrmBuscarCliente.ShowModal;
-//  If  FrmBuscarCliente.Cliente <>Nil  then
-//  Begin
-//     FrmPrincipal.IdCliente             := FrmBuscarCliente.Cliente.IdCliente;
-//     IBTbPedidosID_CLIENTE.AsInteger    := FrmBuscarCliente.Cliente.IdCliente;
-//     IBTbPedidosTBPED_NOME.AsString     := FrmBuscarCliente.Cliente.NomeCliente;
-//     IBTbPedidosTBPED_ENDERECO.AsString := FrmBuscarCliente.Cliente.Endereco ;
-//     IBTbPedidosTBPED_BAIRRO.AsString   := FrmBuscarCliente.Cliente.Bairro ;
-//     IBTbPedidosTBPED_CIDADE.AsString   := FrmBuscarCliente.Cliente.Cidade ;
-//     IBTbPedidosID_PRAZO.AsInteger      := FrmBuscarCliente.Cliente.Id_Prazo ;
-//     IBTbPedidosTBPED_CEP.AsString      := FrmBuscarCliente.Cliente.Cep;
-//     IBTbPedidosTBPED_ESTADO.AsString   := FrmBuscarCliente.Cliente.Estado ;
-//
-//     If FrmBuscarCliente.Cliente.Boleto='S' then
-//       RadioGroupBoleto.ItemIndex :=0
-//     else
-//       RadioGroupBoleto.ItemIndex :=1;
-//
-//  End;
-// FrmBuscarCliente.Free;
-   CalculaPrazos(TComboboxItem(FieldComboBoxPrazo.Items.Objects[FieldComboBoxPrazo.Items.IndexOf(FieldComboBoxPrazo.Text)]));
-end;
 
 
 procedure TFrmNPedido.PngSdBCancelarClick(Sender: TObject);
@@ -167,6 +133,7 @@ end;
 procedure TFrmNPedido.PngSdBSalvarClick(Sender: TObject);
 var ValTotal:Currency;
     NumParcelas:Integer;
+    FacadeItensPedido:TFacadePedidos;
 begin
   if (tFrmMensagens.Mensagem('Deseja confirmar este pedido? Favor verificar os '+
                               ' dados inseridos','Q',[mbSim, mbNao])) then
@@ -186,45 +153,26 @@ begin
         CDSItensPedido.First;
         While Not CDSItensPedido.Eof do
         Begin
-//          IBTbItensPedido.Append;
-//          IBTbItensPedidoID_PEDIDO.AsInteger:=IdPedido;
-//          IBTbItensPedidoTBITPED_UNIDADE.AsString:=CDSItensPedidoTBITPED_UNIDADE.AsString;
-//          IBTbItensPedidoTBITPED_TAMANHO.AsString:=CDSItensPedidoTAMANHO.AsString;
-//          IBTbItensPedidoID_PRODUTO.AsInteger:=CDSItensPedidoID_PRODUTO.AsInteger;
-//          IBTbItensPedidoTBITPED_QUANT.Value :=CDSItensPedidoTBITPED_QUANT.Value ;
-//          IBTbItensPedidoTBITPED_VALUNI.AsCurrency:=CDSItensPedidoTBITPED_VALUNI.AsCurrency;
-//          IBTbItensPedidoTBITPED_VALTOT.AsCurrency:=CDSItensPedidoTBITPED_VALTOT.AsCurrency;
-//          IBTbItensPedidoTBITPED_TIPO.AsString    :=CDSItensPedidoFORMATO.AsString;
-//          ValTotal:=ValTotal+CDSItensPedidoTBITPED_VALTOT.AsCurrency;
-//          IBTbItensPedido.Post;
-//
-//          FrmPrincipal.atualizaMovimentacao(CDSItensPedidoID_PRODUTO.AsInteger,IdPedido,CDSItensPedidoTBITPED_QUANT.Value,0,'S',CDSItensPedidoFORMATO.AsString);
-//          CDSItensPedido.Next;
+          FacadeItensPedido.gravarItensPedido(CDSItensPedido);
+          CDSItensPedido.Next;
         End;
 //        Inserir Dados Pedido
 
 //        //Não gerar contarec se for boleto.
-//        If RadioGroupBoleto.ItemIndex = 1 Then
-//        Begin
-//          IBTbPedidosTBPED_BOLETO.AsString:='N';
-//          if IBTbPedidosTBPED_VENC01.AsDateTime <> 0 then
-//             NumParcelas:=NumParcelas+1;
-//          if IBTbPedidosTBPED_VENC02.AsDateTime <> 0 then
-//              NumParcelas:=NumParcelas+1;
-//          if IBTbPedidosTBPED_VENC03.AsDateTime <> 0 then
-//             NumParcelas:=NumParcelas+1;
-//          if bGerarContaRec Then
-//          begin
-//            if IBTbPedidosTBPED_VENC01.AsDateTime <> 0 then
-//              GerarContaRec(idpedido, ValTotal, (ValTotal/NumParcelas) , IBTbPedidosTBPED_VENC01.AsDateTime );
-//            if IBTbPedidosTBPED_VENC02.AsDateTime <> 0 then
-//              GerarContaRec(idpedido, ValTotal, (ValTotal/NumParcelas) , IBTbPedidosTBPED_VENC02.AsDateTime);
-//            if IBTbPedidosTBPED_VENC03.AsDateTime <> 0 then
-//              GerarContaRec(idpedido, ValTotal, (ValTotal/NumParcelas) , IBTbPedidosTBPED_VENC03.AsDateTime);
-//          end;
-//        end
-//        else
-//          IBTbPedidosTBPED_BOLETO.AsString:='S';
+        If RadioGroupBoleto.ItemIndex = 1 Then
+        Begin
+
+          if fldtPrazo.Text <> EmptyStr then
+             NumParcelas:=NumParcelas+1;
+          if fldtPrazo1.Text <> EmptyStr then
+              NumParcelas:=NumParcelas+1;
+          if fldtPrazo2.Text <> EmptyStr then
+             NumParcelas:=NumParcelas+1;
+          if fldtPrazo3.Text <> EmptyStr then
+             NumParcelas:=NumParcelas+1;
+
+        end;
+
 //
 //
 //        IBTbPedidosTBPED_VALTOTAL.AsCurrency:=ValTotal;
@@ -258,7 +206,16 @@ begin
 
 end;
 
-procedure TFrmNPedido.Button1Click(Sender: TObject);
+procedure TFrmNPedido.RadioGroupBoletoClick(Sender: TObject);
+begin
+  if RadioGroupBoleto.ItemIndex=0 then
+    Boleto:=True
+  Else
+    Boleto:=False;
+
+end;
+
+procedure TFrmNPedido.ButtonItensPedidoClick(Sender: TObject);
 var StrUnidade, StrQuant:String;
     Quantidade:Real;
     IsNumber:Boolean;
@@ -284,6 +241,7 @@ Begin
     ItenVenda.Nome       := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_NOME').AsString;
     ItenVenda.Unidade    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('TBPRD_UNIDADE').AsString;
     ItenVenda.Cadarco    := FrmBuscarItensVenda.DSGrid.DataSet.FieldByName('SNCADARCO').AsBoolean;
+    ItenVenda.IdPedido   := IdPedido;
     if idCliente <> 0 then
     begin
       PrecoCliente         := FacadeProduto.verificarPrecoEspecialCliente(idCliente, ItenVenda.Id_produto);
@@ -324,7 +282,7 @@ Begin
   FrmBuscarItensVenda.Free;
   Estoque.Free;
   FrmQuantidade.Free;
-
+  PngSdBSalvar.Enabled:=True;
 
 end;
 
@@ -337,9 +295,13 @@ begin
    if (tFrmMensagens.Mensagem('Deleja deletar :'+ CDSItensPedidoNOME_PRODUTO.AsString,'Q',[mbSim, mbNao])) then
       CDSItensPedido.Delete;
   end;
+  if CDSItensPedido.RecordCount > 0 then
+    PngSdBSalvar.Enabled:=True
+  Else
+    PngSdBSalvar.Enabled:=False;
 end;
 
-Function TFrmNPedido.AtualizaEstoque(pEstoque:TObject; Quantidade:Real; Operacao:String):Boolean;
+Function TFrmNPedido.AtualizaEstoque(pEstoque:TObject; Quantidade:Integer; Operacao:String):Boolean;
 var lEstoque: TEstoque;
     sMensagem:string;
     Facade:TFacadeEstoque;
@@ -355,7 +317,7 @@ begin
       Begin
         If Quantidade <= Estoque.Quantidade    Then
         Begin
-          Facade.atualizaEstoque(lEstoque.Id_produto,lEstoque.Id_estoque,Quantidade);
+          Facade.atualizaEstoque(lEstoque.Id_produto,Quantidade);
           Result:=True;
         End
         Else
@@ -429,60 +391,14 @@ end;
 
 procedure TFrmNPedido.FormShow(Sender: TObject);
 var Parametro:TParametros;
+    FacadePedido:TFacadePedidos;
 begin
-//  try
-//    if not FrmPrincipal.IBTMain.Active Then
-//      FrmPrincipal.IBTMain.StartTransaction;
-//    If  not  FrmNPedido.IBTbPedidos.Active then
-//      IBTbPedidos.Open;
-//    IBTbPedidos.Append;
-//    CDSItensPedido.Close;
-    CDSItensPedido.CreateDataSet;
-    idCliente:=0;
-//    CDSItensPedido.Open;
-//    QuantItens :=0;
-//    IBQPrazos.Open;
-//    IBSQLUTIL.Close;
-//    IBSQLUTIL.SQL.Clear;
-//    IBSQLUTIL.SQL.Add('SELECT MAX(ID_PEDIDO) FROM TB_PEDIDOS');
-//    IBSQLUTIL.ExecQuery;
-//    IdPedido:= IBSQLUTIL.FieldByName('MAX').AsInteger+1;
-//    DSPrazos.DataSet.First;
-//
-//    bVisualizaImpressao:=Parametro.returnValParametro('SN_VIS_IMPRESSAO_PED') ='S';
-//    bGerarContaRec     :=Parametro.returnValParametro('SN_GERACONTASREC')     ='S';
-//                                                         -
-//  except
-//    on E: EDatabaseError do
-//       tFrmMensagens.Mensagem('Erro ao inicializer pedido.: "FormShow"' ,'E',[mbOK], E.Message);
-//  end;
+  CDSItensPedido.CreateDataSet;
+  idCliente:=0;
+  IdPedido:=FacadePedido.retornaIdPedido;
+  NumPed:=FacadePedido.retornaNumeroNovoPedido;
 end;
-//
-function TFrmNPedido.NumPed: String;
-Var StrNumPed:String;
-    Tamanho:Integer;
-    NumPed:Integer;
-Const ZEROS ='00000';
-begin
-////
-//  IBSQLUTIL.Close;
-//  IBSQLUTIL.Sql.Clear;
-//  IBSQLUTIL.Sql.Add('SELECT NUMPED FROM TB_NUMPED');
-//  IBSQLUTIL.ExecQuery;
-//  NumPed:=  IBSQLUTIL.FieldByName('NUMPED').AsInteger;
-//  StrNumPed := IBSQLUTIL.FieldByName('NUMPED').AsString;
-//  Tamanho:= Length (StrNumPed);
-//  StrNumPed:= 'DO' +Copy (ZEROS, Tamanho, Length(ZEROS))+StrNumPed;
-//  IBSQLUTIL.Close;
-//  IBSQLUTIL.Sql.Clear;
-//  IBSQLUTIL.Sql.Add('UPDATE TB_NUMPED '+
-//                    ' SET NUMPED='+IntTosTr(NumPed+1) +
-//                    ' WHERE NUMPED=:pNumero');
-//  IBSQLUTIL.ParamByName('pNumero').AsString:=IntToStr(NumPed);
-//  IBSQLUTIL.ExecQuery;
-  Result:=StrNumPed;
 
-end;
 
 procedure TFrmNPedido.PNGBRemoverProdClick(Sender: TObject);
 var lEstoque: TEstoque;
@@ -567,6 +483,12 @@ begin
       FieldEditBairro.Text         :=dsCDSCliente.FieldByName('TBCLI_BAIRRO').AsString;
       FieldEditCidade.Text         :=dsCDSCliente.FieldByName('TBCLI_CIDADE').AsString;
       FieldEditUF.Text             :=dsCDSCliente.FieldByName('TBCLI_ESTADO').AsString;
+      FieldEditTelefone.text       :=dsCDSCliente.FieldByName('TBCLI_TELEFONE').AsString;
+      if dsCDSCliente.FieldByName('TBCLI_BOLETO').AsString='S' then
+        RadioGroupBoleto.ItemIndex:=0
+      Else
+        RadioGroupBoleto.ItemIndex:=1;
+
       FieldComboBoxPrazo.ItemIndex :=
                                    FieldComboBoxPrazo.Items.IndexOf(FacadePrazo.resultPrazoName(
                                    dsCDSCliente.FieldByName('ID_PRAZO').AsInteger));
