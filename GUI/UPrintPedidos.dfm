@@ -3,20 +3,22 @@ object FormPrintPedidos: TFormPrintPedidos
   Top = 0
   BorderStyle = bsSingle
   Caption = 'Impress'#227'o de pedidos'
-  ClientHeight = 441
-  ClientWidth = 645
+  ClientHeight = 486
+  ClientWidth = 743
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
   Font.Name = 'Segoe UI'
   Font.Style = []
+  Position = poDesigned
   TextHeight = 15
   object RLReportPedido: TRLReport
     Left = -8
     Top = 0
     Width = 794
     Height = 1123
+    DataSource = DsPedido
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clBlack
     Font.Height = -13
@@ -138,7 +140,7 @@ object FormPrintPedidos: TFormPrintPedidos
           10F497FA3617B7DF5BFC1F42306D35BCAAE58E5823DB26AD05B53AD6FB949EEF
           651454C00449C6B1B91633FFD9}
       end
-      object RLLabel1: TRLLabel
+      object RLLabelElanor: TRLLabel
         Left = 105
         Top = 24
         Width = 274
@@ -151,7 +153,7 @@ object FormPrintPedidos: TFormPrintPedidos
         Font.Style = [fsBold]
         ParentFont = False
       end
-      object RLLabel2: TRLLabel
+      object RLLabelEnderecoElanor: TRLLabel
         Left = 105
         Top = 48
         Width = 278
@@ -164,7 +166,7 @@ object FormPrintPedidos: TFormPrintPedidos
         Font.Style = []
         ParentFont = False
       end
-      object RLLabel3: TRLLabel
+      object RLLabelEnderecoElanor2: TRLLabel
         Left = 105
         Top = 72
         Width = 271
@@ -177,7 +179,7 @@ object FormPrintPedidos: TFormPrintPedidos
         Font.Style = []
         ParentFont = False
       end
-      object RLLabel4: TRLLabel
+      object RLLabelEnderecoElanor3: TRLLabel
         Left = 105
         Top = 95
         Width = 265
@@ -191,7 +193,7 @@ object FormPrintPedidos: TFormPrintPedidos
         ParentFont = False
       end
       object RLLabel5: TRLLabel
-        Left = 451
+        Left = 431
         Top = 24
         Width = 57
         Height = 16
@@ -204,10 +206,12 @@ object FormPrintPedidos: TFormPrintPedidos
         ParentFont = False
       end
       object RLDBText1: TRLDBText
-        Left = 514
+        Left = 494
         Top = 24
-        Width = 86
+        Width = 130
         Height = 18
+        DataField = 'TBPED_NUMPED'
+        DataSource = DsPedido
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clBlack
         Font.Height = -15
@@ -217,7 +221,7 @@ object FormPrintPedidos: TFormPrintPedidos
         Text = ''
       end
       object RLLabel6: TRLLabel
-        Left = 451
+        Left = 431
         Top = 46
         Width = 37
         Height = 16
@@ -230,10 +234,12 @@ object FormPrintPedidos: TFormPrintPedidos
         ParentFont = False
       end
       object RLDBText2: TRLDBText
-        Left = 494
+        Left = 474
         Top = 46
-        Width = 75
+        Width = 88
         Height = 16
+        DataField = 'TBPED_DATA'
+        DataSource = DsPedido
         Text = ''
       end
     end
@@ -241,9 +247,9 @@ object FormPrintPedidos: TFormPrintPedidos
       Left = 38
       Top = 169
       Width = 718
-      Height = 128
+      Height = 116
       BandType = btTitle
-      object RLLabel7: TRLLabel
+      object RLLabelNome: TRLLabel
         Left = 3
         Top = 6
         Width = 45
@@ -266,7 +272,7 @@ object FormPrintPedidos: TFormPrintPedidos
         DataSource = DsPedido
         Text = ''
       end
-      object RLLabel8: TRLLabel
+      object RLLabelFone: TRLLabel
         Left = 471
         Top = 6
         Width = 40
@@ -280,7 +286,40 @@ object FormPrintPedidos: TFormPrintPedidos
         ParentFont = False
       end
       object RLDBText4: TRLDBText
-        Left = 514
+        Left = 517
+        Top = 28
+        Width = 92
+        Height = 16
+        AutoSize = False
+        DataField = 'TBPRZ_NOME'
+        DataSource = DsPedido
+        Text = ''
+      end
+      object RLDBText6: TRLDBText
+        Left = 51
+        Top = 50
+        Width = 174
+        Height = 16
+        AutoSize = False
+        DataField = 'TBPED_BAIRRO'
+        DataSource = DsPedido
+        Text = ''
+      end
+      object RLLabel2: TRLLabel
+        Left = 471
+        Top = 28
+        Width = 45
+        Height = 16
+        Caption = 'Prazo:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLDBText7: TRLDBText
+        Left = 517
         Top = 6
         Width = 92
         Height = 16
@@ -289,7 +328,380 @@ object FormPrintPedidos: TFormPrintPedidos
         DataSource = DsPedido
         Text = ''
       end
+      object RLLabel1: TRLLabel
+        Left = 3
+        Top = 50
+        Width = 47
+        Height = 16
+        Caption = 'Bairro:'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLLabel4: TRLLabel
+        Left = 3
+        Top = 72
+        Width = 90
+        Height = 16
+        Caption = 'Vencimentos:'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLDBText9: TRLDBText
+        Left = 99
+        Top = 72
+        Width = 78
+        Height = 16
+        AutoSize = False
+        Color = clWhite
+        DataField = 'TBPED_VENC01'
+        DataSource = DsPedido
+        ParentColor = False
+        Text = ''
+      end
+      object RLDBText10: TRLDBText
+        Left = 183
+        Top = 72
+        Width = 78
+        Height = 16
+        AutoSize = False
+        Color = clWhite
+        DataField = 'TBPED_VENC02'
+        DataSource = DsPedido
+        ParentColor = False
+        Text = ''
+      end
+      object RLDBText11: TRLDBText
+        Left = 267
+        Top = 72
+        Width = 78
+        Height = 16
+        AutoSize = False
+        Color = clWhite
+        DataField = 'TBPED_VENC03'
+        DataSource = DsPedido
+        ParentColor = False
+        Text = ''
+      end
+      object RLDBText12: TRLDBText
+        Left = 351
+        Top = 72
+        Width = 78
+        Height = 16
+        AutoSize = False
+        Color = clWhite
+        DataField = 'TBPED_VENC04'
+        DataSource = DsPedido
+        ParentColor = False
+        Text = ''
+      end
+      object RLDBText5: TRLDBText
+        Left = 77
+        Top = 28
+        Width = 388
+        Height = 16
+        AutoSize = False
+        DataField = 'TBPED_ENDERECO'
+        DataSource = DsPedido
+        Text = ''
+      end
+      object RLLabel8: TRLLabel
+        Left = 3
+        Top = 28
+        Width = 68
+        Height = 16
+        Caption = 'Endere'#231'o:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel7: TRLLabel
+        Left = 12
+        Top = 98
+        Width = 25
+        Height = 16
+        Caption = 'Un.'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel9: TRLLabel
+        Left = 51
+        Top = 98
+        Width = 78
+        Height = 16
+        Caption = 'Quantidade'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel10: TRLLabel
+        Left = 135
+        Top = 98
+        Width = 54
+        Height = 16
+        Caption = 'Produto'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel11: TRLLabel
+        Left = 487
+        Top = 97
+        Width = 79
+        Height = 16
+        Caption = 'Val Unit'#225'rio'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel12: TRLLabel
+        Left = 572
+        Top = 97
+        Width = 61
+        Height = 16
+        Caption = 'Val Total'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
     end
+    object RLBand3: TRLBand
+      Left = 38
+      Top = 285
+      Width = 718
+      Height = 20
+      object RLDBText13: TRLDBText
+        Left = 13
+        Top = 4
+        Width = 25
+        Height = 16
+        AutoSize = False
+        DataField = 'TBITPED_UNIDADE'
+        DataSource = DsPedido
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+      end
+      object RLDBText14: TRLDBText
+        Left = 52
+        Top = 4
+        Width = 77
+        Height = 16
+        AutoSize = False
+        DataField = 'TBITPED_QUANT'
+        DataSource = DsPedido
+        DisplayMask = '#,##0'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+      end
+      object RLDBText15: TRLDBText
+        Left = 136
+        Top = 4
+        Width = 345
+        Height = 16
+        AutoSize = False
+        DataField = 'TBPRD_NOME'
+        DataSource = DsPedido
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+      end
+      object RLDBText16: TRLDBText
+        Left = 494
+        Top = 3
+        Width = 74
+        Height = 16
+        AutoSize = False
+        DataField = 'TBITPED_VALUNI'
+        DataSource = DsPedido
+        DisplayMask = 'R$ #,##0.00'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+      end
+      object RLDBText17: TRLDBText
+        Left = 579
+        Top = 3
+        Width = 104
+        Height = 15
+        DataField = 'TBITPED_VALTOT'
+        DataSource = DsPedido
+        DisplayMask = 'R$ #,##0.00'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+      end
+    end
+    object RLBand4: TRLBand
+      Left = 38
+      Top = 305
+      Width = 718
+      Height = 88
+      BandType = btColumnFooter
+      object RLLabel13: TRLLabel
+        Left = 3
+        Top = 6
+        Width = 36
+        Height = 16
+        Caption = 'OBS:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLDBText18: TRLDBText
+        Left = 45
+        Top = 6
+        Width = 32
+        Height = 16
+        DataField = 'OBS'
+        DataSource = DsPedido
+        Text = ''
+      end
+      object RLLabel14: TRLLabel
+        Left = 574
+        Top = 3
+        Width = 74
+        Height = 16
+        Caption = 'Valor Total'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLDBText19: TRLDBText
+        Left = 576
+        Top = 24
+        Width = 119
+        Height = 16
+        DataField = 'TBPED_VALTOTAL'
+        DataSource = DsPedido
+        DisplayMask = 'R$ #,##0.00'
+        Text = ''
+      end
+      object RLLabel15: TRLLabel
+        Left = 12
+        Top = 57
+        Width = 137
+        Height = 16
+        Caption = 'Assinatura do cliente'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLDraw1: TRLDraw
+        Left = 155
+        Top = 64
+        Width = 329
+        Height = 21
+        DrawKind = dkLine
+      end
+      object RLLabel16: TRLLabel
+        Left = 500
+        Top = 57
+        Width = 37
+        Height = 16
+        Caption = 'Data:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel17: TRLLabel
+        Left = 543
+        Top = 57
+        Width = 159
+        Height = 16
+        Caption = '______/______/_________'
+      end
+    end
+  end
+  object RLLabel3: TRLLabel
+    Left = 261
+    Top = 219
+    Width = 53
+    Height = 16
+    Caption = 'Cidade:'
+    Color = clWhite
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+  end
+  object RLDBText8: TRLDBText
+    Left = 316
+    Top = 219
+    Width = 321
+    Height = 16
+    AutoSize = False
+    Color = clWhite
+    DataField = 'TBPED_CIDADE'
+    DataSource = DsPedido
+    ParentColor = False
+    Text = ''
   end
   object DsPedido: TDataSource
     Left = 136
