@@ -221,9 +221,17 @@ var
 implementation
 
 uses
-uMensagens, Math,UParametrosConfig, UFacadeConfiguracoes,
-UCadPadrao,UCadProdutos, uCadClientes, UCadPrazos, UCadPedido, UPrintPedido;
-   
+uMensagens,
+Math,
+UParametrosConfig,
+UFacadeConfiguracoes,
+UCadPadrao,
+UCadProdutos,
+uCadClientes,
+UCadPrazos,
+UCadPedido,
+UPrintPedido,
+MidasLib;
 
 {$R *.dfm}
 

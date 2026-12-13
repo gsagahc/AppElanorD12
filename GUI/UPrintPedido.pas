@@ -33,6 +33,7 @@ begin
   Application.CreateForm(TFormPrintPedidos, FormPrintPedidos);
   FormPrintPedidos.carregarDadosPedido(IdPedido);
   FormPrintPedidos.RLReportPedido.PreviewModal;
+
   FormPrintPedidos.Free;
   Close;
 end;

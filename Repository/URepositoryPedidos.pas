@@ -190,17 +190,18 @@ begin
     IBQueryResult.FetchAll;
     IBQueryResult.Database:=Self.Database;
     IBQueryResult.SQL.Clear;
-    IBQueryResult.SQL.Add('SELECT  TB_PEDIDOS.ID_PEDIDO, '+
+    IBQueryResult.SQL.Add('SELECT ''1ª VIA'' AS VIA, '+
+                                  'TB_PEDIDOS.ID_PEDIDO, '+
                                   'TBPED_DATA, '+
-                                  'TB_PEDIDOS.id_cliente, '+
-                                  'TB_PEDIDOS.TBPED_NOME, '+
+                                  'TB_PEDIDOS.ID_CLIENTE,  '+
+                                  'TB_PEDIDOS.TBPED_NOME,  '+
                                   'TBPED_ENDERECO, '+
                                   'TBPED_CIDADE, '+
                                   'TBPED_ESTADO, '+
-                                  'TBPED_TELEFONE, '+
+                                  'TBPED_TELEFONE,  '+
                                   'TB_PEDIDOS.ID_PRAZO, '+
                                   'TBPED_VALTOTAL, '+
-                                  'TBPED_VENC01, '+
+                                  'TBPED_VENC01,  '+
                                   'TBPED_VENC02, '+
                                   'TBPED_VENC03, '+
                                   'TBPED_VENC04,  '+
@@ -220,15 +221,56 @@ begin
                                   'TBITPED_TAMANHO, '+
                                   'TBPED_CANCELADO, '+
                                   'TBPED_MOTIVOCANCEL, '+
-                                  'TB_PEDIDOS.OBS '+
-                        'FROM TB_PEDIDOS '+
-                        'INNER JOIN TB_ITENSPEDIDO '+
-                        'ON (TB_PEDIDOS.ID_PEDIDO = TB_ITENSPEDIDO.ID_PEDIDO ) '+
-                        'INNER JOIN TB_PRODUTOS  '+
-                        'ON (TB_PRODUTOS.ID_PRODUTO = TB_ITENSPEDIDO.ID_PRODUTO ) '+
-                        'INNER JOIN TB_PRAZOS '+
-                        'ON (TB_PRAZOS.ID_PRAZO=TB_PEDIDOS.ID_PRAZO) '+
-                        'WHERE   TB_PEDIDOS.ID_PEDIDO=:pIDPedido ');
+                                  'TB_PEDIDOS.OBS AS OBS  '+
+                            'FROM   TB_PEDIDOS '+
+                                   'INNER JOIN TB_ITENSPEDIDO  '+
+                                           'ON ( TB_PEDIDOS.ID_PEDIDO = TB_ITENSPEDIDO.ID_PEDIDO ) '+
+                                   'INNER JOIN TB_PRODUTOS '+
+                                           'ON ( TB_PRODUTOS.ID_PRODUTO = TB_ITENSPEDIDO.ID_PRODUTO ) '+
+                                   'INNER JOIN TB_PRAZOS  '+
+                                           'ON ( TB_PRAZOS.ID_PRAZO = TB_PEDIDOS.ID_PRAZO )  '+
+                            'WHERE  TB_PEDIDOS.ID_PEDIDO = :PIDPEDIDO '+
+                            'UNION ALL '+
+                            'SELECT ''2ª VIA'' AS VIA, '+
+                                   'TB_PEDIDOS.ID_PEDIDO,  '+
+                                   'TBPED_DATA, '+
+                                   'TB_PEDIDOS.ID_CLIENTE,  '+
+                                   'TB_PEDIDOS.TBPED_NOME,  '+
+                                   'TBPED_ENDERECO, '+
+                                   'TBPED_CIDADE, '+
+                                   'TBPED_ESTADO,  '+
+                                   'TBPED_TELEFONE,   '+
+                                   'TB_PEDIDOS.ID_PRAZO,  '+
+                                   'TBPED_VALTOTAL, '+
+                                   'TBPED_VENC01, '+
+                                   'TBPED_VENC02, '+
+                                   'TBPED_VENC03, '+
+                                   'TBPED_VENC04, '+
+                                   'TB_PEDIDOS.ID_USUARIO,  '+
+                                   'TBPED_BAIRRO, '+
+                                   'TBPED_CNPJ,  '+
+                                   'TBITPED_QUANT,  '+
+                                   'TBITPED_VALUNI,  '+
+                                   'TBITPED_VALTOT,  '+
+                                   'TBITPED_UNIDADE, '+
+                                   'TB_PRODUTOS.TBPRD_NOME, '+
+                                   'TB_ITENSPEDIDO.ID_PRODUTO, '+
+                                   'TB_PRODUTOS.ID_PRODUTO, '+
+                                   'TB_PRAZOS.TBPRZ_NOME,  '+
+                                   'TBPED_NUMPED,  '+
+                                   'TBPED_CEP, '+
+                                   'TBITPED_TAMANHO, '+
+                                   'TBPED_CANCELADO, '+
+                                   'TBPED_MOTIVOCANCEL, '+
+                                   'TB_PEDIDOS.OBS AS OBS '+
+                            'FROM   TB_PEDIDOS '+
+                                   'INNER JOIN TB_ITENSPEDIDO  '+
+                                          ' ON ( TB_PEDIDOS.ID_PEDIDO = TB_ITENSPEDIDO.ID_PEDIDO ) '+
+                                   'INNER JOIN TB_PRODUTOS '+
+                                           'ON ( TB_PRODUTOS.ID_PRODUTO = TB_ITENSPEDIDO.ID_PRODUTO )  '+
+                                   'INNER JOIN TB_PRAZOS  '+
+                                           'ON ( TB_PRAZOS.ID_PRAZO = TB_PEDIDOS.ID_PRAZO )  '+
+                            'WHERE  TB_PEDIDOS.ID_PEDIDO = :PIDPEDIDO');
     IBQueryResult.ParamByName('pIDPedido').AsInteger:=IdPedido;
     IBQueryResult.Open;
     if not IBQueryResult.IsEmpty then

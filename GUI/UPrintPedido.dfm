@@ -30,6 +30,7 @@ object FormImpressaoPedido: TFormImpressaoPedido
     Width = 121
     Height = 23
     TabOrder = 1
+    Text = 'DO'
     Numerico = True
   end
 end
